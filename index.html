@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>lil countdowns</title>
+
+  <!-- iPhone home-screen app -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="countdowns">
+  <meta name="theme-color" content="#ff8fab">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+
+  <!-- cute rounded font (cached for offline by the service worker) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- dreamy background -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-ombre"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="top">
+      <div class="hello">
+        <div class="hello-day" id="helloDay">today</div>
+        <div class="hello-date" id="helloDate"></div>
+      </div>
+      <button class="edit-btn" id="editBtn" aria-label="edit tasks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+      </button>
+    </header>
+
+    <main class="grid" id="grid"></main>
+    <div class="foot" id="foot">tap when you did it ♡</div>
+  </div>
+
+  <!-- celebration layer -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- undo bubble -->
+  <div class="toast" id="toast" role="status">
+    <span class="toast-text" id="toastText"></span>
+    <button class="toast-undo" id="toastUndo">undo</button>
+    <div class="toast-bar"><i id="toastBar"></i></div>
+  </div>
+
+  <!-- goal banner -->
+  <div class="banner" id="banner" aria-hidden="true">
+    <div class="banner-inner">
+      <div class="banner-small">you did it!!</div>
+      <div class="banner-big" id="bannerText">goal reached</div>
+    </div>
+  </div>
+
+  <!-- edit sheet -->
+  <div class="sheet-wrap" id="sheetWrap">
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <section class="sheet" id="sheet" aria-label="edit tasks">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <h2>edit <span>♡</span></h2>
+        <button class="sheet-done" id="sheetDone">done</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </section>
+  </div>
+
+  <script src="fx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
