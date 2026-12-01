@@ -1,6 +1,7 @@
 /* fx.js — particles, ambient sparkles, sounds, haptics ♡ */
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const H = () => window.__appH || window.innerHeight;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
 
   /* ---------- shape painters ---------- */
@@ -56,12 +57,12 @@
 
   function sizeCanvas(c) {
     c.width = Math.round(innerWidth * DPR);
-    c.height = Math.round(innerHeight * DPR);
+    c.height = Math.round(H() * DPR);
   }
 
   function loop() {
     fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    fctx.clearRect(0, 0, innerWidth, innerHeight);
+    fctx.clearRect(0, 0, innerWidth, H());
 
     for (const r of rings) {
       r.t += 1 / 60;
@@ -109,7 +110,7 @@
     fctx.globalAlpha = 1;
 
     if (parts.length || rings.length) requestAnimationFrame(loop);
-    else { running = false; fctx.clearRect(0, 0, innerWidth, innerHeight); }
+    else { running = false; fctx.clearRect(0, 0, innerWidth, H()); }
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
 
@@ -184,7 +185,7 @@
         const a = side ? rand(-2.6, -2.0) : rand(-1.15, -0.55);
         const sp = rand(10, 20);
         parts.push({
-          x: side ? innerWidth + 10 : -10, y: innerHeight * 0.75,
+          x: side ? innerWidth + 10 : -10, y: H() * 0.75,
           vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
           g: 0.3, drag: 0.965, rot: rand(0, 6.28), vr: rand(-0.3, 0.3),
           flip: rand(4, 10), size: rand(5, 10), shape: pick(shapes), color: pick(colors),
@@ -203,7 +204,7 @@
     const depth = rand(0.4, 1);
     return {
       x: rand(0, innerWidth),
-      y: initial ? rand(0, innerHeight) : innerHeight + 20,
+      y: initial ? rand(0, H()) : H() + 20,
       vy: -(0.15 + depth * 0.35),
       size: 3 + depth * 7,
       depth,
@@ -216,7 +217,7 @@
     };
   }
   function initFloaties() {
-    const n = reduce ? 8 : Math.round(Math.min(34, innerWidth * innerHeight / 14000));
+    const n = reduce ? 8 : Math.round(Math.min(34, innerWidth * H() / 14000));
     floaties = Array.from({ length: n }, () => makeFloatie(true));
   }
   let ambT = 0, ambOn = true;
@@ -224,7 +225,7 @@
     if (!ambOn) return;
     ambT += 1 / 60;
     actx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    actx.clearRect(0, 0, innerWidth, innerHeight);
+    actx.clearRect(0, 0, innerWidth, H());
     for (let i = 0; i < floaties.length; i++) {
       const f = floaties[i];
       f.y += f.vy;

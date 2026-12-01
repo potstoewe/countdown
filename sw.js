@@ -1,5 +1,5 @@
 /* sw.js — keeps the app working offline. Bump VERSION on every update. */
-const VERSION = 'lil-countdowns-v1';
+const VERSION = 'lil-countdowns-v2';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './fx.js', './manifest.webmanifest',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png',

@@ -14,10 +14,10 @@
 
 html, body {
   margin: 0;
-  height: 100%;
+  height: var(--app-h, 100%);
   overflow: hidden;
   overscroll-behavior: none;
-  background: #ff9fb6;
+  background: #ffe6d8;
   font-family: var(--font);
   color: var(--ink);
   -webkit-user-select: none;
@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* ---------- background ---------- */
 
-.bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+.bg { position: fixed; left: 0; right: 0; top: 0; height: var(--app-h, 100%); overflow: hidden; z-index: 0; }
 
 .bg-ombre {
   position: absolute; inset: -20% -10%;
@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 @keyframes drift1 { to { transform: translate(12vw, -6vh) scale(1.15); } }
 @keyframes drift2 { to { transform: translate(-14vw, 8vh) scale(.9); } }
 
-#ambient, #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#ambient, #fx { position: fixed; left: 0; right: 0; top: 0; height: var(--app-h, 100%); width: 100%; pointer-events: none; }
 #ambient { z-index: 1; }
 #fx { z-index: 50; }
 
@@ -350,19 +350,24 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 /* ---------- undo toast ---------- */
 
 .toast {
-  position: fixed; left: 50%; bottom: calc(var(--safe-b) + 18px); z-index: 70;
+  position: fixed; left: 50%; top: var(--app-h, 100%); z-index: 70;
   display: flex; align-items: center; gap: 12px;
   padding: 10px 10px 13px 20px;
   background: rgba(255,255,255,.88);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-radius: 99px;
   box-shadow: 0 12px 30px -8px rgba(214, 79, 122, .45), inset 0 -3px 0 rgba(255, 143, 171, .2);
-  transform: translate(-50%, 160%) scale(.8);
-  transition: transform .55s var(--spring);
+  transform: translate(-50%, 40px) scale(.8);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform .55s var(--spring), opacity .25s, visibility 0s .55s;
   font-size: 16px; font-weight: 600; color: var(--ink);
   max-width: calc(100% - 32px); white-space: nowrap; overflow: hidden;
 }
-.toast.show { transform: translate(-50%, 0) scale(1); }
+.toast.show {
+  transform: translate(-50%, calc(-100% - var(--safe-b) - 18px)) scale(1);
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: transform .55s var(--spring), opacity .2s, visibility 0s;
+}
 .toast-text { overflow: hidden; text-overflow: ellipsis; }
 .toast-undo {
   flex: none;
@@ -381,7 +386,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 /* ---------- goal banner ---------- */
 
 .banner {
-  position: fixed; inset: 0; z-index: 65; pointer-events: none;
+  position: fixed; left: 0; right: 0; top: 0; height: var(--app-h, 100%); z-index: 65; pointer-events: none;
   display: grid; place-items: center;
 }
 .banner-inner {
@@ -411,7 +416,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* ---------- edit sheet ---------- */
 
-.sheet-wrap { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+.sheet-wrap { position: fixed; left: 0; right: 0; top: 0; height: var(--app-h, 100%); z-index: 80; pointer-events: none; }
 .sheet-wrap.open { pointer-events: auto; }
 .sheet-backdrop {
   position: absolute; inset: 0; background: rgba(120, 30, 70, .25);

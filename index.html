@@ -21,6 +21,24 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 
   <link rel="stylesheet" href="styles.css">
+
+  <!-- iOS 26 home-screen apps make the page shorter than the screen (leaves an empty strip at the bottom).
+       Measure the real screen and stretch everything to it. -->
+  <script>
+    (function () {
+      function fit() {
+        var h = window.innerHeight;
+        var standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+        var portrait = window.innerWidth < window.innerHeight;
+        if (standalone && portrait && screen.height > h && screen.height - h < 120) h = screen.height;
+        window.__appH = h;
+        document.documentElement.style.setProperty('--app-h', h + 'px');
+      }
+      fit();
+      addEventListener('resize', fit);
+      addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+    })();
+  </script>
 </head>
 <body>
   <!-- dreamy background -->
